@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qazaq Art &amp; Cinema — кино, музыка и искусство Казахстана</title>
+  <meta name="description" content="Культурно-медийный портал: топ-10 казахстанских фильмов с трейлерами, режиссёры, новая музыка и гид по арт-галереям Алматы и Астаны.">
+  <meta name="theme-color" content="#0E1822">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#home" aria-label="Qazaq Art &amp; Cinema — на главную">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#shanyrak"/></svg>
+        <span class="logo-text">Qazaq Art<br>&amp; Cinema</span>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#home" data-nav="home">Главная</a>
+        <a href="#top10" data-nav="top10">Топ-10 фильмов</a>
+        <a href="#people" data-nav="people">Режиссёры и музыка</a>
+        <a href="#galleries" data-nav="galleries">Арт-галереи</a>
+        <a href="#quiz" data-nav="quiz">Кино-тест</a>
+      </nav>
+      <button class="watch-btn" type="button" id="watchOpen" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        <span class="watch-label">Мой список</span>
+        <span class="count" id="watchCount" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ГЛАВНАЯ -->
+    <section class="view" id="view-home" data-view="home" aria-labelledby="h-home">
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Кино, музыка и современное искусство Казахстана</p>
+            <h1 id="h-home">Новая<br>волна</h1>
+            <p class="hero-lead">От фестивальных шедевров казахского кино до&nbsp;авангардных арт-пространств Алматы и&nbsp;Астаны.</p>
+            <div class="cta-row">
+              <a class="btn btn-gold" href="#top10">Открыть Топ-10 фильмов</a>
+              <a class="btn btn-ghost" href="#galleries">Гид по галереям</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg class="shanyrak-big" viewBox="0 0 40 40"><use href="#shanyrak"/></svg>
+            <div class="hero-posters" id="heroPosters"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap directions">
+        <h2 class="section-title">Четыре направления портала</h2>
+        <div class="dir-grid">
+          <a class="dir" href="#top10">
+            <span class="dir-name">Кино</span>
+            <span class="dir-text">Десять фильмов, с которых стоит начать: от Канн до кассовых хитов.</span>
+          </a>
+          <a class="dir" href="#people">
+            <span class="dir-name">Режиссёры</span>
+            <span class="dir-text">Ержанов, Байгазин, Шарипов и новое поколение постановщиков.</span>
+          </a>
+          <a class="dir" href="#people-music">
+            <span class="dir-name">Музыка</span>
+            <span class="dir-text">Q-pop, хип-хоп, инди: клипы артистов, которых слушает страна.</span>
+          </a>
+          <a class="dir" href="#galleries">
+            <span class="dir-name">Галереи</span>
+            <span class="dir-text">Музеи и арт-пространства с адресами и графиком работы.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТОП-10 -->
+    <section class="view" id="view-top10" data-view="top10" aria-labelledby="h-top10" hidden>
+      <div class="wrap">
+        <header class="view-head">
+          <h1 id="h-top10">Топ-10 фильмов для знакомства с казахским кино</h1>
+          <p class="view-lead">Фестивальная классика и новинки проката. Рейтинг — по данным IMDb.</p>
+        </header>
+        <div class="filters" role="group" aria-label="Фильтр по жанрам" id="filmFilters"></div>
+        <p class="sr-only" id="filmStatus" aria-live="polite"></p>
+        <ol class="film-grid" id="filmGrid"></ol>
+      </div>
+    </section>
+
+    <!-- РЕЖИССЁРЫ И МУЗЫКА -->
+    <section class="view" id="view-people" data-view="people" aria-labelledby="h-people" hidden>
+      <div class="wrap">
+        <header class="view-head">
+          <h1 id="h-people">Режиссёры и новая казахстанская музыка</h1>
+          <p class="view-lead">Люди, которые сегодня определяют, как звучит и выглядит Казахстан.</p>
+        </header>
+
+        <h2 class="section-title">Режиссёры</h2>
+        <ul class="people-grid" id="directorGrid"></ul>
+
+        <h2 class="section-title" id="people-music">Музыкальная сцена</h2>
+        <p class="view-lead">Нажмите на карточку, чтобы посмотреть клип.</p>
+        <ul class="music-grid" id="musicGrid"></ul>
+      </div>
+    </section>
+
+    <!-- ГАЛЕРЕИ -->
+    <section class="view" id="view-galleries" data-view="galleries" aria-labelledby="h-gal" hidden>
+      <div class="wrap">
+        <header class="view-head">
+          <h1 id="h-gal">Арт-галереи и современное искусство</h1>
+          <p class="view-lead">Куда идти в Алматы и Астане. График может меняться, поэтому перед визитом проверьте сайт площадки.</p>
+        </header>
+        <div class="filters" role="group" aria-label="Фильтр по городам" id="cityFilters"></div>
+        <p class="sr-only" id="galStatus" aria-live="polite"></p>
+        <ul class="gal-grid" id="galGrid"></ul>
+      </div>
+    </section>
+
+    <!-- КИНО-ТЕСТ -->
+    <section class="view" id="view-quiz" data-view="quiz" aria-labelledby="h-quiz" hidden>
+      <div class="wrap quiz-wrap">
+        <header class="view-head">
+          <h1 id="h-quiz">Кино-тест</h1>
+          <p class="view-lead">Восемь вопросов о казахском кино, музыке и искусстве. Все ответы есть на этом сайте.</p>
+        </header>
+        <div class="quiz" id="quiz"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-logo">Qazaq Art &amp; Cinema</p>
+        <p class="footer-note">Учебный проект. Постеры и фото принадлежат их правообладателям и используются в образовательных целях.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Фестивали и афиши</h2>
+        <ul class="footer-links" id="footerLinks"></ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Авторы проекта</h2>
+        <ul class="footer-authors" id="footerAuthors"></ul>
+        <p class="footer-meta" id="footerMeta"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: трейлер / клип / галерея -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Панель «Мой список» -->
+  <dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Мой список</h2>
+        <button class="modal-close" type="button" data-close aria-label="Закрыть список">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Шаңырақ: купол юрты — символ проекта -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="shanyrak" viewBox="-2 -2 44 44">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M36.20 20.00L41.50 20.00M35.95 22.81L41.17 23.73M35.22 25.54L40.20 27.35M34.03 28.10L38.62 30.75M32.41 30.41L36.47 33.82M30.41 32.41L33.82 36.47M28.10 34.03L30.75 38.62M25.54 35.22L27.35 40.20M22.81 35.95L23.73 41.17M20.00 36.20L20.00 41.50M17.19 35.95L16.27 41.17M14.46 35.22L12.65 40.20M11.90 34.03L9.25 38.62M9.59 32.41L6.18 36.47M7.59 30.41L3.53 33.82M5.97 28.10L1.38 30.75M4.78 25.54L-0.20 27.35M4.05 22.81L-1.17 23.73M3.80 20.00L-1.50 20.00M4.05 17.19L-1.17 16.27M4.78 14.46L-0.20 12.65M5.97 11.90L1.38 9.25M7.59 9.59L3.53 6.18M9.59 7.59L6.18 3.53M11.90 5.97L9.25 1.38M14.46 4.78L12.65 -0.20M17.19 4.05L16.27 -1.17M20.00 3.80L20.00 -1.50M22.81 4.05L23.73 -1.17M25.54 4.78L27.35 -0.20M28.10 5.97L30.75 1.38M30.41 7.59L33.82 3.53M32.41 9.59L36.47 6.18M34.03 11.90L38.62 9.25M35.22 14.46L40.20 12.65M35.95 17.19L41.17 16.27" stroke-width=".7" opacity=".75"/>
+        <circle cx="20" cy="20" r="15.6" stroke-width="1.8"/>
+        <circle cx="20" cy="20" r="13.4" stroke-width=".7"/>
+        <path d="M6.6 15 Q20 12.6 33.4 15M6.6 20 Q20 17.6 33.4 20M6.6 25 Q20 22.6 33.4 25M15 6.6 Q12.6 20 15 33.4M20 6.6 Q17.6 20 20 33.4M25 6.6 Q22.6 20 25 33.4" stroke-width="1.4"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
